@@ -1,0 +1,1322 @@
+{
+  "id": "571e0a50-a179-4546-9ddb-84e1a252aa5a",
+  "revision": 0,
+  "last_node_id": 66,
+  "last_link_id": 128,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        -499.393857,
+        109
+      ],
+      "size": [
+        307.89453125,
+        98
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            76
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            2,
+            3,
+            108,
+            110,
+            111
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            114,
+            116,
+            117
+          ]
+        }
+      ],
+      "widgets_values": [
+        "DreamShaper_8_pruned.safetensors"
+      ],
+      "widgets_values_named": {
+        "ckpt_name": "DreamShaper_8_pruned.safetensors"
+      }
+    },
+    {
+      "id": 3,
+      "type": "CLIPTextEncode",
+      "pos": [
+        24.294802435103463,
+        -427.1435002152639
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            85
+          ]
+        }
+      ],
+      "widgets_values": [
+        "interior of a dimly lit Mos Eisley weapons shop, shelves with rusty blasters and starship parts, wide medium shot of a 35 year old male mercenary examining a blaster rifle on a wooden counter, short dark hair, stubble, scar over right eye, worn olive-brown jacket, sand-colored left shoulder pauldron, warm tungsten lighting, cinematic Star Wars film still, photorealistic"
+      ],
+      "widgets_values_named": {
+        "text": "interior of a dimly lit Mos Eisley weapons shop, shelves with rusty blasters and starship parts, wide medium shot of a 35 year old male mercenary examining a blaster rifle on a wooden counter, short dark hair, stubble, scar over right eye, worn olive-brown jacket, sand-colored left shoulder pauldron, warm tungsten lighting, cinematic Star Wars film still, photorealistic"
+      }
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [
+        243.2664304219997,
+        129
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            86,
+            102,
+            103
+          ]
+        }
+      ],
+      "widgets_values": [
+        "cartoon, anime, 3d render, plastic skin, neon, cyberpunk, glossy, smooth, blurry, bad anatomy, extra limbs, deformed hands, watermark, text, modern city, frame, border, polaroid"
+      ],
+      "widgets_values_named": {
+        "text": "cartoon, anime, 3d render, plastic skin, neon, cyberpunk, glossy, smooth, blurry, bad anatomy, extra limbs, deformed hands, watermark, text, modern city, frame, border, polaroid"
+      }
+    },
+    {
+      "id": 39,
+      "type": "LoadImage",
+      "pos": [
+        -377.86103881339943,
+        -433.48695582885745
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            79
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "4a538b8cf8d3d529746c74b28c8092a84537b5eb5837740b1ca849662b2556b9.png [output]",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "4a538b8cf8d3d529746c74b28c8092a84537b5eb5837740b1ca849662b2556b9.png [output]",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 41,
+      "type": "EmptyLatentImage",
+      "pos": [
+        -662.7996319862993,
+        -936.6200864224493
+      ],
+      "size": [
+        306.59140625,
+        106
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            88,
+            104,
+            106
+          ]
+        }
+      ],
+      "widgets_values": [
+        512,
+        512,
+        2
+      ],
+      "widgets_values_named": {
+        "width": 512,
+        "height": 512,
+        "batch_size": 2
+      }
+    },
+    {
+      "id": 46,
+      "type": "IPAdapterUnifiedLoader",
+      "pos": [
+        89.29480243510345,
+        -133.1820746999997
+      ],
+      "size": [
+        270,
+        78
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "IPAdapterUnifiedLoader"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 76
+        },
+        {
+          "name": "ipadapter",
+          "shape": 7,
+          "type": "IPADAPTER",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            77
+          ]
+        },
+        {
+          "name": "ipadapter",
+          "type": "IPADAPTER",
+          "links": [
+            78
+          ]
+        }
+      ],
+      "widgets_values": [
+        "PLUS (high strength)"
+      ],
+      "widgets_values_named": {
+        "preset": "PLUS (high strength)"
+      }
+    },
+    {
+      "id": 47,
+      "type": "IPAdapterAdvanced",
+      "pos": [
+        501.5322526836066,
+        -353.1820746999997
+      ],
+      "size": [
+        270,
+        278
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "IPAdapterAdvanced"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 77
+        },
+        {
+          "name": "ipadapter",
+          "type": "IPADAPTER",
+          "link": 78
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 79
+        },
+        {
+          "name": "image_negative",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "attn_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "clip_vision",
+          "shape": 7,
+          "type": "CLIP_VISION",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            87,
+            96,
+            97
+          ]
+        }
+      ],
+      "widgets_values": [
+        0.42,
+        "linear",
+        "concat",
+        0.3,
+        0.9,
+        "V only"
+      ],
+      "widgets_values_named": {
+        "weight": 0.42,
+        "weight_type": "linear",
+        "combine_embeds": "concat",
+        "start_at": 0.3,
+        "end_at": 0.9,
+        "embeds_scaling": "V only"
+      }
+    },
+    {
+      "id": 48,
+      "type": "KSampler",
+      "pos": [
+        962.5661376394754,
+        -761.8817933188566
+      ],
+      "size": [
+        319.8551423806746,
+        262
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 87
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 85
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 86
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 88
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            81
+          ]
+        }
+      ],
+      "title": "exp3_cfg 1",
+      "widgets_values": [
+        202,
+        "fixed",
+        28,
+        7,
+        "dpmpp_2m",
+        "karras",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 202,
+        "control_after_generate": "fixed",
+        "steps": 28,
+        "cfg": 7,
+        "sampler_name": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 49,
+      "type": "VAEDecode",
+      "pos": [
+        1393.3820010001498,
+        -684.3274575379969
+      ],
+      "size": [
+        188.3448336962684,
+        46
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 81
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 114
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            124
+          ]
+        }
+      ],
+      "title": "exp3_cfg 2"
+    },
+    {
+      "id": 50,
+      "type": "SaveImage",
+      "pos": [
+        2117.896016386416,
+        -588.3589865142975
+      ],
+      "size": [
+        315.0096614230568,
+        58
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "properties": {},
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 121
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "exp3_cfg 3",
+      "widgets_values": [
+        "scene2_armory"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "scene2_armory"
+      }
+    },
+    {
+      "id": 54,
+      "type": "KSampler",
+      "pos": [
+        962.5661376394754,
+        -1225.5474464224499
+      ],
+      "size": [
+        319.8551423806746,
+        262
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 96
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 113
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 102
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 104
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            91
+          ]
+        }
+      ],
+      "title": "exp3_cfg 1",
+      "widgets_values": [
+        202,
+        "fixed",
+        28,
+        7,
+        "dpmpp_2m",
+        "karras",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 202,
+        "control_after_generate": "fixed",
+        "steps": 28,
+        "cfg": 7,
+        "sampler_name": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 55,
+      "type": "VAEDecode",
+      "pos": [
+        1448.934661123958,
+        -1044.6540490997145
+      ],
+      "size": [
+        188.3448336962684,
+        46
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 91
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 116
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            125
+          ]
+        }
+      ],
+      "title": "exp3_cfg 2"
+    },
+    {
+      "id": 56,
+      "type": "SaveImage",
+      "pos": [
+        2117.896016386416,
+        -980.0982106974352
+      ],
+      "size": [
+        315.0096614230568,
+        58
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "properties": {},
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 126
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "exp3_cfg 3",
+      "widgets_values": [
+        "scene4_cantina"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "scene4_cantina"
+      }
+    },
+    {
+      "id": 57,
+      "type": "KSampler",
+      "pos": [
+        962.5661376394754,
+        -1779.238096129971
+      ],
+      "size": [
+        319.8551423806746,
+        262
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 97
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 112
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 103
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 106
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            93
+          ]
+        }
+      ],
+      "title": "exp3_cfg 1",
+      "widgets_values": [
+        202,
+        "fixed",
+        28,
+        7,
+        "dpmpp_2m",
+        "karras",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 202,
+        "control_after_generate": "fixed",
+        "steps": 28,
+        "cfg": 7,
+        "sampler_name": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 58,
+      "type": "VAEDecode",
+      "pos": [
+        1436.8657710001496,
+        -1431.4263048805726
+      ],
+      "size": [
+        188.3448336962684,
+        46
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 93
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 117
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            127
+          ]
+        }
+      ],
+      "title": "exp3_cfg 2"
+    },
+    {
+      "id": 59,
+      "type": "SaveImage",
+      "pos": [
+        2117.896016386416,
+        -1371.837434880573
+      ],
+      "size": [
+        315.0096614230568,
+        58
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "properties": {},
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 128
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "exp3_cfg 3",
+      "widgets_values": [
+        "scene5_sunset"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "scene5_sunset"
+      }
+    },
+    {
+      "id": 60,
+      "type": "CLIPTextEncode",
+      "pos": [
+        144.2326274000002,
+        -722.8817933188566
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 108
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "medium shot, rugged 35 year old male mercenary inside a dusty Mos Eisley weapons shop, examining old blasters and rusty gear on a counter, scar over right eye, worn olive-brown jacket, single sand-colored armor pauldron on left shoulder, warm dim interior light, original 1970s Star Wars cinematic film still, photorealistic"
+      ],
+      "widgets_values_named": {
+        "text": "medium shot, rugged 35 year old male mercenary inside a dusty Mos Eisley weapons shop, examining old blasters and rusty gear on a counter, scar over right eye, worn olive-brown jacket, single sand-colored armor pauldron on left shoulder, warm dim interior light, original 1970s Star Wars cinematic film still, photorealistic"
+      }
+    },
+    {
+      "id": 61,
+      "type": "CLIPTextEncode",
+      "pos": [
+        144.2326274000002,
+        -1018.6200864224493
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 110
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            113
+          ]
+        }
+      ],
+      "widgets_values": [
+        "dark smoky interior of Mos Eisley cantina bar at night, glowing amber wall lamps, alien patrons blurred in background, medium shot of a 35 year old male mercenary sitting tired at a table with a drink glass, short dark hair, stubble, scar over right eye, worn olive-brown jacket, moody chiaroscuro lighting, cinematic Star Wars film still, photorealistic"
+      ],
+      "widgets_values_named": {
+        "text": "dark smoky interior of Mos Eisley cantina bar at night, glowing amber wall lamps, alien patrons blurred in background, medium shot of a 35 year old male mercenary sitting tired at a table with a drink glass, short dark hair, stubble, scar over right eye, worn olive-brown jacket, moody chiaroscuro lighting, cinematic Star Wars film still, photorealistic"
+      }
+    },
+    {
+      "id": 62,
+      "type": "CLIPTextEncode",
+      "pos": [
+        144.2326274000002,
+        -1314.358379526042
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 111
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            112
+          ]
+        }
+      ],
+      "widgets_values": [
+        "wide landscape shot, two glowing suns setting on the Tatooine desert horizon, orange and ochre sunset sky, three-quarter back view of a lone 35 year old male mercenary standing on a sand dune ridge with rifle slung on back, long dramatic shadow, worn olive-brown jacket, cinematic Star Wars film still, photorealistic"
+      ],
+      "widgets_values_named": {
+        "text": "wide landscape shot, two glowing suns setting on the Tatooine desert horizon, orange and ochre sunset sky, three-quarter back view of a lone 35 year old male mercenary standing on a sand dune ridge with rifle slung on back, long dramatic shadow, worn olive-brown jacket, cinematic Star Wars film still, photorealistic"
+      }
+    },
+    {
+      "id": 64,
+      "type": "ImageScaleBy",
+      "pos": [
+        1668.524720507242,
+        -805.5474464224499
+      ],
+      "size": [
+        320.9947265625,
+        82
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageScaleBy"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 124
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            121
+          ]
+        }
+      ],
+      "widgets_values": [
+        "lanczos",
+        2
+      ],
+      "widgets_values_named": {
+        "upscale_method": "lanczos",
+        "scale_by": 2
+      }
+    },
+    {
+      "id": 65,
+      "type": "ImageScaleBy",
+      "pos": [
+        1692.9327423220714,
+        -1070.6540490997145
+      ],
+      "size": [
+        320.9947265625,
+        82
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageScaleBy"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 125
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            126
+          ]
+        }
+      ],
+      "widgets_values": [
+        "lanczos",
+        2
+      ],
+      "widgets_values_named": {
+        "upscale_method": "lanczos",
+        "scale_by": 2
+      }
+    },
+    {
+      "id": 66,
+      "type": "ImageScaleBy",
+      "pos": [
+        1711.055947260167,
+        -1391.837434880573
+      ],
+      "size": [
+        320.9947265625,
+        82
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageScaleBy"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 127
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            128
+          ]
+        }
+      ],
+      "widgets_values": [
+        "lanczos",
+        2
+      ],
+      "widgets_values_named": {
+        "upscale_method": "lanczos",
+        "scale_by": 2
+      }
+    }
+  ],
+  "links": [
+    [
+      2,
+      1,
+      1,
+      3,
+      0,
+      "CLIP"
+    ],
+    [
+      3,
+      1,
+      1,
+      4,
+      0,
+      "CLIP"
+    ],
+    [
+      76,
+      1,
+      0,
+      46,
+      0,
+      "MODEL"
+    ],
+    [
+      77,
+      46,
+      0,
+      47,
+      0,
+      "MODEL"
+    ],
+    [
+      78,
+      46,
+      1,
+      47,
+      1,
+      "IPADAPTER"
+    ],
+    [
+      79,
+      39,
+      0,
+      47,
+      2,
+      "IMAGE"
+    ],
+    [
+      81,
+      48,
+      0,
+      49,
+      0,
+      "LATENT"
+    ],
+    [
+      85,
+      3,
+      0,
+      48,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      86,
+      4,
+      0,
+      48,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      87,
+      47,
+      0,
+      48,
+      0,
+      "MODEL"
+    ],
+    [
+      88,
+      41,
+      0,
+      48,
+      3,
+      "LATENT"
+    ],
+    [
+      91,
+      54,
+      0,
+      55,
+      0,
+      "LATENT"
+    ],
+    [
+      93,
+      57,
+      0,
+      58,
+      0,
+      "LATENT"
+    ],
+    [
+      96,
+      47,
+      0,
+      54,
+      0,
+      "MODEL"
+    ],
+    [
+      97,
+      47,
+      0,
+      57,
+      0,
+      "MODEL"
+    ],
+    [
+      102,
+      4,
+      0,
+      54,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      103,
+      4,
+      0,
+      57,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      104,
+      41,
+      0,
+      54,
+      3,
+      "LATENT"
+    ],
+    [
+      106,
+      41,
+      0,
+      57,
+      3,
+      "LATENT"
+    ],
+    [
+      108,
+      1,
+      1,
+      60,
+      0,
+      "CLIP"
+    ],
+    [
+      110,
+      1,
+      1,
+      61,
+      0,
+      "CLIP"
+    ],
+    [
+      111,
+      1,
+      1,
+      62,
+      0,
+      "CLIP"
+    ],
+    [
+      112,
+      62,
+      0,
+      57,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      113,
+      61,
+      0,
+      54,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      114,
+      1,
+      2,
+      49,
+      1,
+      "VAE"
+    ],
+    [
+      116,
+      1,
+      2,
+      55,
+      1,
+      "VAE"
+    ],
+    [
+      117,
+      1,
+      2,
+      58,
+      1,
+      "VAE"
+    ],
+    [
+      121,
+      64,
+      0,
+      50,
+      0,
+      "IMAGE"
+    ],
+    [
+      124,
+      49,
+      0,
+      64,
+      0,
+      "IMAGE"
+    ],
+    [
+      125,
+      55,
+      0,
+      65,
+      0,
+      "IMAGE"
+    ],
+    [
+      126,
+      65,
+      0,
+      56,
+      0,
+      "IMAGE"
+    ],
+    [
+      127,
+      58,
+      0,
+      66,
+      0,
+      "IMAGE"
+    ],
+    [
+      128,
+      66,
+      0,
+      59,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1.2100000000000009,
+      "offset": [
+        -1466.7367286368792,
+        873.9695591377795
+      ]
+    },
+    "frontendVersion": "1.62.3",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
